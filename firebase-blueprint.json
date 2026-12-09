@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized staff member granted role-based access to the admin panel.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "addedByUid", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Publicly readable branding, hero text, contact placeholders, WhatsApp number, FAQs, and policy text editable only by authorized admins.",
+      "type": "object",
+      "properties": {
+        "siteTitle": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "logoText": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "accentPreset": {
+          "type": "string",
+          "enum": ["antique-gold", "sandstone-amber", "forest-brass"]
+        },
+        "heroEyebrow": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "heroHeadline": { "type": "string", "minLength": 5, "maxLength": 180 },
+        "heroSubtext": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "heroImageUrl": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "whatsappBusinessNumber": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "contactPhone": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "contactEmail": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "privacyDeletionEmail": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "officeAddress": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "faqs": {
+          "type": "array",
+          "description": "Compact list of up to 15 FAQ objects."
+        },
+        "aboutText": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "privacyText": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "termsText": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "cancellationText": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedByEmail": { "type": "string", "minLength": 3, "maxLength": 160 }
+      },
+      "required": [
+        "siteTitle",
+        "logoText",
+        "accentPreset",
+        "heroEyebrow",
+        "heroHeadline",
+        "heroSubtext",
+        "heroImageUrl",
+        "whatsappBusinessNumber",
+        "contactPhone",
+        "contactEmail",
+        "privacyDeletionEmail",
+        "officeAddress",
+        "faqs",
+        "aboutText",
+        "privacyText",
+        "termsText",
+        "cancellationText",
+        "updatedAt",
+        "updatedByEmail"
+      ]
+    },
+    "SafariRate": {
+      "title": "SafariRate",
+      "description": "Source-backed safari option and transparent rate card with official verification date and validity period.",
+      "type": "object",
+      "properties": {
+        "optionName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "vehicleType": { "type": "string", "enum": ["gypsy", "canter"] },
+        "maxGuests": { "type": "integer" },
+        "visitorCategory": { "type": "string", "enum": ["indian", "foreign"] },
+        "shift": { "type": "string", "enum": ["morning", "afternoon", "both"] },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3, "pattern": "^[A-Z]{3}$" },
+        "pricingMode": { "type": "string", "enum": ["verified", "price_on_request"] },
+        "officialPermitCharge": { "type": "number" },
+        "serviceCharge": { "type": "number" },
+        "totalPayable": { "type": "number" },
+        "sourceUrl": { "type": "string", "minLength": 8, "maxLength": 400, "pattern": "^https://.*$" },
+        "sourceLabel": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "applicableConditions": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "validFrom": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "validUntil": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "lastVerifiedDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "status": {
+          "type": "string",
+          "enum": ["published", "needs_verification", "unavailable"]
+        },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedByEmail": { "type": "string", "minLength": 3, "maxLength": 160 }
+      },
+      "required": [
+        "optionName",
+        "vehicleType",
+        "maxGuests",
+        "visitorCategory",
+        "shift",
+        "currency",
+        "pricingMode",
+        "officialPermitCharge",
+        "serviceCharge",
+        "totalPayable",
+        "sourceUrl",
+        "sourceLabel",
+        "applicableConditions",
+        "validFrom",
+        "validUntil",
+        "lastVerifiedDate",
+        "status",
+        "updatedAt",
+        "updatedByUid",
+        "updatedByEmail"
+      ]
+    },
+    "RateAuditLog": {
+      "title": "RateAuditLog",
+      "description": "Immutable audit trail recording who changed safari rates and when.",
+      "type": "object",
+      "properties": {
+        "rateId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "optionName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "action": { "type": "string", "enum": ["created", "updated", "status_changed", "deleted"] },
+        "changedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "changedByEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "summary": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "previousStatus": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "newStatus": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "previousTotal": { "type": "number" },
+        "newTotal": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "rateId",
+        "optionName",
+        "action",
+        "changedByUid",
+        "changedByEmail",
+        "summary",
+        "previousStatus",
+        "newStatus",
+        "previousTotal",
+        "newTotal",
+        "createdAt"
+      ]
+    },
+    "BookingEnquiry": {
+      "title": "BookingEnquiry",
+      "description": "Protected customer safari booking request containing PII, readable and manageable only by authorized admins.",
+      "type": "object",
+      "properties": {
+        "visitorName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "whatsappNumber": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "safariDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "preferredShift": { "type": "string", "enum": ["morning", "afternoon"] },
+        "vehicleType": { "type": "string", "enum": ["gypsy", "canter"] },
+        "guests": { "type": "integer" },
+        "nationality": { "type": "string", "enum": ["indian", "foreign"] },
+        "zonePreference": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "rateId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "quotedPricingMode": { "type": "string", "enum": ["verified", "price_on_request"] },
+        "quotedPermitCharge": { "type": "number" },
+        "quotedServiceCharge": { "type": "number" },
+        "quotedTotalPayable": { "type": "number" },
+        "quotedCurrency": { "type": "string", "minLength": 3, "maxLength": 3, "pattern": "^[A-Z]{3}$" },
+        "channel": { "type": "string", "enum": ["whatsapp"] },
+        "status": {
+          "type": "string",
+          "enum": [
+            "New enquiry",
+            "Availability being checked",
+            "Awaiting customer",
+            "Submitted to official portal",
+            "Permit confirmed",
+            "Cancelled"
+          ]
+        },
+        "officialConfirmationRef": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "officialPermitIssuedDate": { "type": "string", "minLength": 0, "maxLength": 10 },
+        "internalNotes": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "consentAccepted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "visitorName",
+        "whatsappNumber",
+        "safariDate",
+        "preferredShift",
+        "vehicleType",
+        "guests",
+        "nationality",
+        "zonePreference",
+        "rateId",
+        "quotedPricingMode",
+        "quotedPermitCharge",
+        "quotedServiceCharge",
+        "quotedTotalPayable",
+        "quotedCurrency",
+        "channel",
+        "status",
+        "officialConfirmationRef",
+        "officialPermitIssuedDate",
+        "internalNotes",
+        "consentAccepted",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Role-based admin allowlist documents keyed by Firebase Auth UID."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Publicly readable site configuration document (id: 'main'), writable only by admins."
+    },
+    "/safari_rates/{rateId}": {
+      "schema": { "$ref": "#/entities/SafariRate" },
+      "description": "Source-backed safari options and transparent rate cards managed by admins."
+    },
+    "/rate_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/RateAuditLog" },
+      "description": "Immutable admin-only audit log of every safari rate card mutation."
+    },
+    "/booking_enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/BookingEnquiry" },
+      "description": "PII-isolated customer safari booking enquiries; public create-only, admin-only read/update/delete."
+    }
+  }
+}

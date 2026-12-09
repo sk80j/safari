@@ -1,0 +1,6 @@
+{
+  "name": "THE BOOKING RANTHAMBORE",
+  "description": "Independent Ranthambore National Park safari planning and booking-assistance guide with direct links to official Rajasthan Forest Department FMDSS permits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
